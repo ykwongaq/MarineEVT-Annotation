@@ -1,0 +1,156 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  text-align: left;
+}
+
+.header {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.headerInner {
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: 22px !important;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  margin: 0 0 2px !important;
+  color: var(--text-h);
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: 0.1px;
+}
+
+.main {
+  flex: 1;
+  background: var(--code-bg);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.count {
+  padding: 16px 28px 4px;
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 48px 28px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.statusError {
+  color: #e53e3e;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1.2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.75); }
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.searchInput {
+  width: 180px;
+  padding: 6px 10px;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.searchInput:focus {
+  border-color: var(--accent);
+}
+
+.searchBtn {
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.searchBtn:hover {
+  opacity: 0.85;
+}
+
+.highlightBlock {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 8px;
+  transition: outline 0.3s ease;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 28px 0;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+
+.crumbBtn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.crumbBtn:hover {
+  text-decoration: underline;
+}
+
+.crumbSep {
+  color: var(--text);
+  opacity: 0.5;
+}
+
+.crumbCurrent {
+  color: var(--text-h);
+  font-weight: 600;
+}

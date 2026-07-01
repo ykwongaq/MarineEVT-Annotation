@@ -1,0 +1,141 @@
+.viewer {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 20px 28px 16px;
+  gap: 12px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.playBtn {
+  height: 3vh;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-h);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.playBtn > span {
+  grid-area: 1 / 1;
+}
+
+.btnTextHidden {
+  visibility: hidden;
+}
+
+.playBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.frameLabel {
+  font-size: 13px;
+  color: var(--text);
+  font-family: var(--mono);
+}
+
+.empty {
+  padding: 48px 28px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.filmstrip {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding: 6px 2px;
+  flex-shrink: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.filmstrip::-webkit-scrollbar {
+  height: 4px;
+}
+
+.filmstrip::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+
+.filmItem {
+  flex-shrink: 0;
+  width: 72px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  overflow: hidden;
+  background: #0d1117;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s, opacity 0.15s;
+  position: relative;
+}
+
+.filmItem:hover {
+  border-color: var(--accent-border);
+  transform: scale(1.05);
+}
+
+.filmItemInRange {
+  border-color: #facc15;
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
+  transform: scale(1.08);
+  z-index: 1;
+}
+
+.filmItemInRange::after {
+  content: "SAMPLED";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(250, 204, 21, 0.9);
+  color: #000;
+  font-size: 8px;
+  font-weight: 800;
+  text-align: center;
+  padding: 1px 0;
+  letter-spacing: 0.4px;
+  line-height: 1;
+}
+
+.filmItemActive {
+  border-color: #22d3ee;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
+  transform: scale(1.12);
+  z-index: 2;
+}
+
+.filmItemInRange.filmItemActive {
+  border-color: #facc15;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.75), inset 0 0 6px rgba(250, 204, 21, 0.3);
+}
+
+.filmItemInRange.filmItemActive::after {
+  background: rgba(250, 204, 21, 0.95);
+}
+
+.filmImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
