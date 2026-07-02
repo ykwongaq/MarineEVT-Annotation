@@ -1,14 +1,15 @@
-import type Data from "../../types/Data";
 import styles from "./QAViewer.module.css";
 
 interface QAViewerProps {
-	data: Data;
+	questionText: string;
+	onQuestionChange: (value: string) => void;
 	answerText: string;
 	onAnswerChange: (value: string) => void;
 }
 
 export default function QAViewer({
-	data,
+	questionText,
+	onQuestionChange,
 	answerText,
 	onAnswerChange,
 }: QAViewerProps) {
@@ -16,7 +17,12 @@ export default function QAViewer({
 		<div className={styles.container}>
 			<div className={styles.section}>
 				<div className={styles.label}>Question</div>
-				<div className={styles.text}>{data.question}</div>
+				<textarea
+					className={styles.answerTextarea}
+					value={questionText}
+					onChange={(e) => onQuestionChange(e.target.value)}
+					rows={4}
+				/>
 			</div>
 			<div className={styles.section}>
 				<div className={styles.label}>Answer</div>

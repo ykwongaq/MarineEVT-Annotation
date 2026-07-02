@@ -386,7 +386,10 @@ export default function QuestionPanel({
 						</div>
 						<div className={styles.rightCol}>
 							<QAViewer
-								data={data}
+								questionText={data?.question ?? ""}
+								onQuestionChange={(value) =>
+									setData((prev) => (prev ? { ...prev, question: value } : prev))
+								}
 								answerText={data?.answer ?? ""}
 								onAnswerChange={(value) =>
 									setData((prev) => (prev ? { ...prev, answer: value } : prev))
